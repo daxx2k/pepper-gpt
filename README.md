@@ -38,11 +38,19 @@ For example, you can say:
 
 These capabilities describe the restored robot integration. The source release contains separate development and integration baselines, explained below.
 
-## Download PepperGPT 2.8.8
+## Download PepperGPT 2.9.0
 
-[Download the signed APK](https://github.com/daxx2k/pepper-gpt/releases/download/v2.8.8/PepperGPT-2.8.8-armv7.apk) for **Pepper 2.9 Android** (Android 6.0 / API 23, ARMv7). The [release page](https://github.com/daxx2k/pepper-gpt/releases/tag/v2.8.8) includes the SHA-256 checksum.
+[Download the signed APK](https://github.com/daxx2k/pepper-gpt/releases/download/v2.9.0/PepperGPT-2.9.0-armv7.apk) for **Pepper 2.9 Android** (Android 6.0 / API 23, ARMv7). The [release page](https://github.com/daxx2k/pepper-gpt/releases/tag/v2.9.0) includes the SHA-256 checksum.
 
-Tap **Start Listening** for hands-free Realtime conversation in English or Italian. Pepper detects when you finish speaking and shows when she is listening, thinking and replying. The audio queue handles bursts of audio fragments during longer replies. The interface folds into a status icon after ten seconds without touch, and a tap brings the controls back.
+Tap **Start Listening** for hands-free GPT-Live conversation in English or Italian, using Marin by default. Pepper detects when you finish speaking and shows when she is listening, thinking and replying. The audio queue handles bursts of audio fragments during longer replies. The interface folds into a status icon after ten seconds without touch, and a tap brings the controls back.
+
+In **Settings > Conversation standby**, choose how many minutes without detected user input should stop listening: the default is **5 minutes**, values from 1 to 120 are supported, and **0 disables the timer**. This closes only the microphone and voice session; Pepper stays on and the app stays open. Press Listen to resume.
+
+Stories, recipes, radio and other full-screen modules **close the Live session**. Interrupt narration by touching Pepper's head/hand or using the tablet controls. Spoken stop commands inside those modules are not supported in this stable version. The unverified software echo-cancellation experiment is excluded.
+
+Ask for current news or recent public information and Pepper can search the web, summarise the result in the selected language and answer directly without displaying a source list. **Settings > Web search** lets you disable these lookups. Ordinary knowledge questions do not automatically search; camera scenes and private memories stay on their existing routes. Longer searches use brief, varied Marin waiting cues that stop when the result is ready. Source lists are hidden by design.
+
+GPT-Live has duration-based API charges. As of 4 December 2026, the active voice rate is **USD 0.05/minute**. Web search is **USD 10 per 1,000 search calls**, plus model tokens; delegated text, images and other service usage are separate. This app closes its voice session on standby rather than keeping a discounted server standby open. Check [OpenAI pricing](https://developers.openai.com/api/docs/pricing) for current rates.
 
 Choose **Interview Mode** in the personality picker for an unscripted conversation with Pepper in English or Italian. If the OpenAI API reports depleted credits, Pepper explains how to continue using her native voice.
 
@@ -65,9 +73,9 @@ In Settings, provide:
 - A default city and your preferred personality.
 - Optional robot SSH settings with a verified SSH host key, where required by the existing robot helpers.
 
-In **Settings > AI models**, you can specify separate model IDs for the text conversation path, stories/recipes and image analysis. The defaults remain `gpt-5-nano`, `gpt-5-mini` and `gpt-5-mini`. Blank fields use those defaults; Restore defaults fills them for review before Save. Speech and generated-image models are separate.
+In **Settings > AI models**, you can specify separate model IDs for the text conversation path, stories/recipes and image analysis. The three text/vision defaults are `gpt-5.6-luna`. The independent Live voice model defaults to `gpt-live-1.1`. Blank fields use those defaults; Restore defaults fills them for review before Save. Speech and generated-image models are separate.
 
-Custom models must support the API features used by their module, including Chat Completions, image input for vision, and function calling for semantic radio recognition. Account access, usage costs and future API compatibility depend on the selected models. A new API contract may require a code update.
+Custom models must support the API features used by their module, including Chat Completions, image input for vision and function calling. The optional web lookup additionally requires Responses API `web_search` support from the selected chat model. Account access, usage costs and future API compatibility depend on the selected models. A new API contract may require a code update.
 
 Unambiguous short radio commands are handled locally. More flexible audio-related wording uses an isolated intent request to the configured chat model; it can add several seconds. Ordinary conversations and the other feature APIs keep their existing request/response format.
 

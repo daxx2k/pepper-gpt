@@ -18,10 +18,10 @@ import org.json.JSONObject;
 /** Runtime model selection; custom settings continue to override the defaults. */
 public final class ModelSettings {
     private static final String PREFS = "PepperGPT_Prefs";
-    private static final String[] KEYS = {"chat_model", "creative_model", "vision_model"};
-    private static final String[] LABELS = {"Chat model", "Stories and recipes model", "Image analysis model"};
+    private static final String[] KEYS = {"chat_model", "creative_model", "vision_model", "live_voice_model"};
+    private static final String[] LABELS = {"Chat model", "Stories and recipes model", "Image analysis model", "Live voice model"};
     private static final String LUNA = "gpt-5.6-luna";
-    private static final String[] DEFAULTS = {LUNA, LUNA, LUNA};
+    private static final String[] DEFAULTS = {LUNA, LUNA, LUNA, "gpt-live-1.1"};
 
     public static String model(Context context, int category) {
         String value = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -73,6 +73,11 @@ public final class ModelSettings {
         button.setOnClickListener(view -> edit(activity));
         column.addView(button, 0, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
+        try {
+            java.lang.reflect.Method attach=Class.forName("com.softbankrobotics.pepper.pepperGPT.LiveSettings")
+                .getDeclaredMethod("attach",Activity.class,LinearLayout.class);
+            attach.setAccessible(true);attach.invoke(null,activity,column);
+        } catch (ReflectiveOperationException ignored) { /* Present in the full robot integration. */ }
     }
 
     private static void edit(Activity activity) {
@@ -95,7 +100,7 @@ public final class ModelSettings {
             inputs[i] = input;
         }
         TextView help = new TextView(activity);
-        help.setText("Enter an exact OpenAI model ID compatible with Chat Completions. Image analysis also requires image input support. Availability and cost depend on your API account. Voice and generated images use separate models.");
+        help.setText("Chat, stories and image analysis use Chat Completions models; image analysis needs vision support. Live voice uses a GPT-Live model (default gpt-live-1.1). Availability and cost depend on your API account. Generated images use separate models.");
         fields.addView(help);
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(fields);

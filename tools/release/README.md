@@ -27,3 +27,10 @@ The release is signed with the existing integration certificate so compatible in
 
 
 The 2.7.2 beta starts from the sanitized 2.7.1 integration. Compile `tools/stable-voice/RealtimeLab.java` against Android SDK 28, the existing OkHttp and Okio dependencies, QiSDK and the restored integration helpers. Convert with D8 at API 23 and merge its generated smali into the application DEX. Apply `tools/patch-realtime-lab.py` to the decoded copy, bump the manifest and BuildConfig to 2.7.2/code 91, then follow the alignment, signing and archive audit steps above. The patch adds a menu entry and ties the experimental session to robot focus, touch and activity pause.
+
+
+## Public 2.9.0 GPT-Live update
+
+Start from the sanitized public 2.8.8 APK and its decoded application DEX, keeping its release settings hooks and redistributable animations. Compile the Live transport/backend/protocol/timeline/standby helpers, WebSearchProtocol, RealtimeLab, ModelSettings and LiveBackendTools against API 23 and the integration dependencies. Replace only their DEX classes, and retain the original narration, motion, LEDs, camera and feature handlers. Keep the public ContextGesture mappings. Set manifest and BuildConfig to 2.9.0/code112, keep backup/debugging disabled and update the bundled personality JSON. Preserve all other APK payloads, sign with the existing private certificate and audit every decompressed entry and commit metadata before upload.
+
+`tools/build-gpt-live.py` assists with a complete local integration build; its inputs may be private and its output is not automatically sanitized for distribution. The private robot APK must never be uploaded. Source-only reconstruction of the restored app still requires integration tooling/baseline not supplied by the Gradle project. Do not install the Gradle build over the full integration as a substitute.

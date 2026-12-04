@@ -10,8 +10,8 @@ android {
         applicationId 'com.softbankrobotics.pepper.pepperGPT'
         minSdkVersion 23
         targetSdkVersion 28
-        versionCode 91
-        versionName "2.8.1"
+        versionCode 112
+        versionName "2.9.0"
         vectorDrawables.useSupportLibrary = true
         
     }
